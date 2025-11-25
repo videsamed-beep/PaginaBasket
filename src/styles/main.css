@@ -1,0 +1,78 @@
+:root{
+  --bg: #071226;
+  --card: #0f1724;
+  --muted: #9aa7b2;
+  --accent: #ff7f00;
+  --accent-soft: #ffd6a6;
+  --glass: rgba(255,255,255,0.04);
+}
+
+/* Reset + base */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: var(--bg); color: #e6eef6; }
+
+/* Light mode */
+body.light-mode { background: #ffffff; color: #0b1220; }
+body.light-mode .stat-card--accent { box-shadow: 0 6px 20px rgba(255,127,0,0.08); }
+
+/* Header */
+.header { position: relative; overflow: hidden; }
+.header__inner { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; z-index: 3; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand__logo { font-size: 28px; }
+.brand__title { font-weight: 700; color: var(--accent-soft); }
+
+/* Nav */
+.header__nav-list { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+.header__nav-link { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; }
+
+/* Hero */
+.hero { position: relative; height: 260px; display: flex; align-items: center; justify-content: center; }
+.hero__bg { position: absolute; inset: 0; background-image: url('/src/assets/hero-bg.jpg'); background-size: cover; background-position: center; filter: brightness(0.42) saturate(0.95); z-index: 1; transform: scale(1.02); }
+.hero__overlay { position: relative; z-index: 2; text-align: center; color: #fff; backdrop-filter: blur(4px); padding: 12px 24px; border-radius: 10px; }
+.hero__title { font-size: 34px; margin: 0 0 6px; letter-spacing: 0.5px; }
+.hero__subtitle { color: var(--accent-soft); margin: 0; }
+
+/* Main container */
+.main { max-width: 1200px; margin: 22px auto; padding: 0 18px; }
+.scoreboard { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 14px; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.6); color: #fff; margin-bottom: 18px; }
+.scoreboard__team { display: flex; flex-direction: column; align-items: center; width: 28%; }
+.scoreboard__score { font-size: 34px; font-weight: 800; }
+.scoreboard__center { text-align: center; color: var(--muted); }
+
+/* Two columns */
+.two-col { display: grid; grid-template-columns: 1fr 380px; gap: 18px; }
+
+/* Performance center */
+.performance { background: var(--card); padding: 18px; border-radius: 12px; color: #fff; }
+.performance__stats { display: flex; gap: 12px; margin-bottom: 14px; }
+.stat-card { background: var(--glass); padding: 12px; border-radius: 10px; flex: 1; text-align: center; transition: transform .18s ease; }
+.stat-card:hover { transform: translateY(-4px); }
+.stat-card--accent { background: linear-gradient(90deg, rgba(255,127,0,0.12), rgba(255,127,0,0.06)); box-shadow: 0 12px 30px rgba(255,127,0,0.06); }
+
+/* Search & history */
+.performance__search { display: flex; gap: 10px; margin-bottom: 12px; }
+.performance__input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); background: transparent; color: #fff; }
+.btn { padding: 8px 12px; border-radius: 8px; border: none; cursor: pointer; }
+.btn--primary { background: var(--accent); color: #071226; font-weight: 700; }
+.btn--ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.06); }
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 999px; color: #fff; font-weight: 600; }
+
+/* Players table */
+.players-table { background: var(--card); padding: 18px; border-radius: 12px; margin-top: 0; }
+.table { width: 100%; border-collapse: collapse; color: #fff; }
+.table thead th { font-size: 13px; color: var(--muted); text-align: left; padding: 10px 6px; cursor: pointer; user-select: none; }
+.table tbody td { padding: 10px 6px; border-top: 1px solid rgba(255,255,255,0.03); }
+
+/* Footer controls */
+.players-table__footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 12px; }
+
+/* Small screens */
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: 1fr; }
+  .hero { height: 180px; }
+  .hero__title { font-size: 22px; }
+}
