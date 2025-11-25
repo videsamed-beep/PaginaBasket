@@ -1,0 +1,142 @@
+:root {
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-primary: #ffcc00;
+  --color-secondary: #1e1e1e;
+  --color-border: #dddddd;
+
+  --card-bg: #f6f6f6;
+  --card-accent: #ffcc00;
+}
+
+/* MODO OSCURO */
+body.light-mode {
+  --color-bg: #ffffff;
+  --color-text: #111111;
+  --color-border: #d3d3d3;
+  --card-bg: #f1f1f1;
+}
+
+body {
+  --color-bg: #121212;
+  --color-text: #f2f2f2;
+  --color-border: #444444;
+  --card-bg: #1c1c1c;
+
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.performance-center {
+  padding: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.stat-card--accent {
+  background: var(--color-primary);
+  color: #000;
+}
+
+.stat-card__title {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.stat-card__value {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.performance-center__history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.performance-center__history-tag {
+  background: var(--color-secondary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.performance-center__no-history {
+  opacity: 0.5;
+  font-size: 14px;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.stats-table th {
+  cursor: pointer;
+  background: var(--card-bg);
+}
+
+.stats-table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Modo oscuro colores */
+body.light-mode .stats-table tr:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header__switch {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.button--secondary {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.button--primary {
+  background: var(--color-primary);
+  color: #000;
+}
